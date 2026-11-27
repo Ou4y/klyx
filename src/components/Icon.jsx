@@ -14,6 +14,8 @@ export function Icon({ name, size = 20, className = '', decorative = true }) {
 
   const paths = {
     arrow: <><path d="M5 12h14" /><path d="m14 7 5 5-5 5" /></>,
+    diagonal: <path d="M6 18 18 6M8 6h10v10" />,
+    down: <path d="M12 4v15m-6-6 6 6 6-6" />,
     check: <path d="m5 12 4 4L19 6" />,
     chevron: <path d="m7 10 5 5 5-5" />,
     close: <><path d="m6 6 12 12" /><path d="m18 6-12 12" /></>,

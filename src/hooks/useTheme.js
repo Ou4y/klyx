@@ -12,7 +12,7 @@ export function useTheme() {
     document.documentElement.style.colorScheme = theme
     document.querySelector('meta[name="theme-color"]')?.setAttribute(
       'content',
-      theme === 'dark' ? '#171A18' : '#F5F4EF',
+      theme === 'dark' ? '#242A26' : '#F5F4EF',
     )
     try {
       localStorage.setItem('klyx-theme', theme)

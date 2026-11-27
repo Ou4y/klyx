@@ -1,26 +1,21 @@
-import { useEffect } from 'react'
-import { cancelFrame, focusWithoutScroll, requestFrame } from '../utils/browser'
+import { useLayoutEffect } from 'react'
+import { focusWithoutScroll } from '../utils/browser'
 
-const focusableSelector = [
-  'a[href]',
-  'button:not([disabled])',
-  'input:not([disabled])',
-  'select:not([disabled])',
-  'textarea:not([disabled])',
-  '[tabindex]:not([tabindex="-1"])',
-].join(',')
+const focusableSelector = 'a[href], button:not([disabled]), [tabindex="0"]'
 
-export function useFocusTrap({ active, containerRef, onClose, returnFocusRef }) {
-  useEffect(() => {
-    if (!active) return undefined
-
+export function useFocusTrap({ containerRef, onClose, returnFocusRef }) {
+  useLayoutEffect(() => {
     const container = containerRef.current
     const returnFocusElement = returnFocusRef.current
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    const background = [document.getElementById('root'), document.querySelector('.skip-link')].filter(Boolean)
+    const previouslyInert = background.map((element) => element.inert)
 
-    const focusable = () => [...(container?.querySelectorAll(focusableSelector) || [])]
-    const focusFrame = requestFrame(() => focusWithoutScroll(focusable()[0]))
+    const focusable = () => [...container.querySelectorAll(focusableSelector)]
+      .filter((element) => element.getClientRects().length > 0)
+
+    focusWithoutScroll(focusable()[0])
+    background.forEach((element) => { element.inert = true })
+    document.documentElement.classList.add('modal-open')
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -31,26 +26,26 @@ export function useFocusTrap({ active, containerRef, onClose, returnFocusRef }) 
 
       if (event.key !== 'Tab') return
       const elements = focusable()
-      if (!elements.length) return
       const first = elements[0]
       const last = elements[elements.length - 1]
+      const active = document.activeElement
 
-      if (event.shiftKey && document.activeElement === first) {
+      if (event.shiftKey && (active === first || !container.contains(active))) {
         event.preventDefault()
-        last.focus()
-      } else if (!event.shiftKey && document.activeElement === last) {
+        last?.focus()
+      } else if (!event.shiftKey && (active === last || !container.contains(active))) {
         event.preventDefault()
-        first.focus()
+        first?.focus()
       }
     }
 
     document.addEventListener('keydown', handleKeyDown)
 
     return () => {
-      cancelFrame(focusFrame)
       document.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = previousOverflow
+      document.documentElement.classList.remove('modal-open')
+      background.forEach((element, index) => { element.inert = previouslyInert[index] })
       focusWithoutScroll(returnFocusElement)
     }
-  }, [active, containerRef, onClose, returnFocusRef])
+  }, [containerRef, onClose, returnFocusRef])
 }

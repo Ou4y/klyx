@@ -7,7 +7,7 @@ export function WhatsAppAction() {
   const { language } = useLocale()
   const label = siteContent[language].whatsappAction
   return (
-    <a className="whatsapp-action" href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label={label}>
+    <a className="text-link" href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer">
       <Icon name="whatsapp" size={21} />
       <span>{label}</span>
     </a>

@@ -1,44 +1,32 @@
 import { siteContent } from '../data/siteContent'
 import { useLocale } from '../i18n/locale-context'
 import { Icon } from './Icon'
-import { ServiceVector } from './ServiceVector'
 
 export function Services() {
   const { language } = useLocale()
   const { services, servicesSection: copy } = siteContent[language]
 
   return (
-    <section className="section section-paper" id="services" aria-labelledby="services-title">
+    <section className="section on-paper" id="services" aria-labelledby="services-title">
       <div className="container">
-        <div className="section-heading section-heading--split">
-          <div>
-            <p className="eyebrow">{copy.eyebrow}</p>
-            <h2 id="services-title">{copy.title}</h2>
-          </div>
-          <p>{copy.intro}</p>
-        </div>
-
-        <div className="service-grid">
-          {services.map((service) => (
-            <article className="service-card" key={service.title}>
-              <div className="service-card__head">
-                <span className="service-icon"><Icon name={service.icon} size={25} /></span>
-                <span className="mono">{service.number}</span>
+        <h2 className="section-heading" id="services-title">{copy.title[0]}<br />{copy.title[1]}</h2>
+        <div className="disclosures services-list">
+          {services.map((service, index) => (
+            <details key={service.id} open={index === 0}>
+              <summary>{service.title} <Icon name="plus" /></summary>
+              <div className="service-description">
+                <p>{service.summary}</p>
+                <ul className="check-list">
+                  {service.items.map((item) => <li key={item}><Icon name="check" size={17} /><span>{item}</span></li>)}
+                </ul>
+                <a className="text-link" href={`#${service.id}`}>
+                  {copy.explore} <Icon name="diagonal" size={17} className="rtl-flip" />
+                </a>
               </div>
-              <ServiceVector type={service.icon} label={service.vectorLabel} />
-              <h3>{service.title}</h3>
-              <p>{service.summary}</p>
-              <ul>
-                {service.items.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-            </article>
+            </details>
           ))}
         </div>
-
-        <div className="scope-note">
-          <span className="scope-note__mark" aria-hidden="true" />
-          <p>{copy.scope}</p>
-        </div>
+        <p className="section-note">{copy.scope}</p>
       </div>
     </section>
   )

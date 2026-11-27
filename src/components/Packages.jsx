@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { siteConfig } from '../config/site'
 import { serviceExplorerContent } from '../data/serviceExplorer'
+import { siteContent } from '../data/siteContent'
 import { useLocale } from '../i18n/locale-context'
 import {
   focusWithoutScroll,
@@ -79,11 +80,11 @@ function DisclosureSummary({ labels, packageScope = false }) {
   )
 }
 
-function PackageCard({ item, labels, language }) {
+function PackageCard({ item, labels, language, selected }) {
   return (
-    <article className="explorer-package-card" data-package-id={item.id}>
+    <article className="explorer-package-card" id={`package-${item.id}`} data-package-id={item.id} hidden={!selected}>
       <div className="explorer-package-card__head">
-        <h3>{item.name}</h3>
+        <h4>{item.name}</h4>
         {item.domainIncluded && (
           <span className="domain-badge">
             <Icon name="domain" size={15} />
@@ -92,32 +93,27 @@ function PackageCard({ item, labels, language }) {
         )}
       </div>
 
-      <p className="explorer-package-best">
-        <span>{labels.bestFor}</span>
-        {item.bestFor}
-      </p>
+      <dl className="package-facts">
+        <div><dt>{labels.bestFor}</dt><dd>{item.bestFor}</dd></div>
+        <div><dt>{labels.launchCare}</dt><dd>{item.launchCare}</dd></div>
+      </dl>
 
       <div className="explorer-package-scope">
         <p className="mono">{labels.keyScope}</p>
         <ScopeList items={item.inclusions.slice(0, 3)} />
       </div>
 
-      <p className="explorer-package-support">
-        <Icon name="care" size={18} />
-        <span><strong>{labels.launchCare}</strong>{item.launchCare}</span>
-      </p>
-
       <details className="explorer-disclosure explorer-package-disclosure">
         <DisclosureSummary labels={labels} packageScope />
         <div className="explorer-disclosure__body">
-          <DetailGroup title={labels.completeScope} items={item.inclusions} />
-          <DetailGroup title={labels.exclusions} items={item.exclusions} tone="exclusion" />
-          <DetailGroup title={labels.qualifications} items={item.qualifications} tone="qualification" />
+          <DetailGroup title={labels.completeScope} items={item.inclusions} headingLevel={5} />
+          <DetailGroup title={labels.exclusions} items={item.exclusions} tone="exclusion" headingLevel={5} />
+          <DetailGroup title={labels.qualifications} items={item.qualifications} tone="qualification" headingLevel={5} />
         </div>
       </details>
 
       <a
-        className="button button--dark button--full explorer-package-cta"
+        className="text-link explorer-package-cta"
         href={getWhatsAppUrl(item.name, language)}
         target="_blank"
         rel="noopener noreferrer"
@@ -127,6 +123,34 @@ function PackageCard({ item, labels, language }) {
         <Icon name="whatsapp" size={18} />
       </a>
     </article>
+  )
+}
+
+function PackageOptions({ category, labels, language }) {
+  const [selectedId, setSelectedId] = useState(() => {
+    const defaultPackage = category.packages.find((item) => item.id === 'basic-commerce-foundation')
+    return (defaultPackage || category.packages[0]).id
+  })
+
+  return (
+    <>
+      <div className="package-options" role="group" aria-label={labels.buildPackages}>
+        {category.packages.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            aria-pressed={selectedId === item.id}
+            aria-controls={`package-${item.id}`}
+            onClick={() => setSelectedId(item.id)}
+          >
+            {item.name}
+          </button>
+        ))}
+      </div>
+      {category.packages.map((item) => (
+        <PackageCard item={item} labels={labels} language={language} selected={selectedId === item.id} key={item.id} />
+      ))}
+    </>
   )
 }
 
@@ -179,7 +203,7 @@ function ChapterAccordion({ id, section, isOpen, onToggle, children }) {
           <Icon name="chevron" size={21} />
         </button>
       </h3>
-      <div id={panelId} className="after-launch__panel" role="region" aria-labelledby={buttonId} aria-hidden={!isOpen} inert={!isOpen ? true : undefined}>
+      <div id={panelId} className="after-launch__panel" role="region" aria-labelledby={buttonId} hidden={!isOpen}>
         <div className="after-launch__inner explorer-chapter-body">
           {section.intro && <p className="after-launch__intro">{section.intro}</p>}
           {children}
@@ -192,6 +216,7 @@ function ChapterAccordion({ id, section, isOpen, onToggle, children }) {
 export function Packages() {
   const { language } = useLocale()
   const copy = serviceExplorerContent[language]
+  const title = siteContent[language].serviceExplorer
   const shortcuts = shortcutLabels[language]
   const [openServiceId, setOpenServiceId] = useState(() => {
     const hash = window.location.hash.slice(1)
@@ -251,16 +276,13 @@ export function Packages() {
   }
 
   return (
-    <section className="section section-paper packages service-explorer" id="packages" aria-labelledby="packages-title">
-      <div className="container">
-        <div className="section-heading section-heading--split">
-          <div>
-            <p className="eyebrow">{copy.eyebrow}</p>
-            <h2 id="packages-title">{copy.title}</h2>
-          </div>
-          <p>{copy.intro}</p>
-        </div>
+    <section className="container section service-explorer" id="packages" aria-labelledby="packages-title">
+      <div className="section-heading heading-with-note">
+        <h2 id="packages-title">{title[0]}<br />{title[1]}</h2>
+        <p>{copy.intro}</p>
+      </div>
 
+      <div className="explorer-content">
         <nav className="audience-shortcuts" aria-label={shortcuts.label}>
           {copy.categories.map((category) => (
             <button
@@ -285,7 +307,7 @@ export function Packages() {
 
             return (
               <article className={`service-explorer-item ${isOpen ? 'is-open' : ''}`} id={category.id} key={category.id}>
-                <h2 className="service-explorer-item__heading">
+                <h3 className="service-explorer-item__heading">
                   <button
                     ref={(element) => {
                       if (element) serviceButtonRefs.current.set(category.id, element)
@@ -297,30 +319,25 @@ export function Packages() {
                     aria-controls={panelId}
                     onClick={() => toggleService(category.id)}
                   >
-                    <span className="service-explorer-index mono">{String(index + 1).padStart(2, '0')}</span>
-                    <span className="service-explorer-icon"><Icon name={category.icon} size={26} /></span>
+                    <span className="service-explorer-index mono" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                     <span className="service-explorer-summary">
                       <strong>{category.title}</strong>
                       <small>{category.audience}</small>
                     </span>
                     <span className="service-explorer-toggle" aria-hidden="true"><Icon name="plus" size={22} /></span>
                   </button>
-                </h2>
+                </h3>
 
-                <div className="service-explorer-panel" id={panelId} role="region" aria-labelledby={buttonId} aria-hidden={!isOpen} inert={!isOpen ? true : undefined}>
+                <div className="service-explorer-panel" id={panelId} role="region" aria-labelledby={buttonId} hidden={!isOpen}>
                   <div className="service-explorer-panel__inner">
                     {category.guidedTitle && (
                       <div className="service-guidance">
-                        <h3>{category.guidedTitle}</h3>
+                        <h4>{category.guidedTitle}</h4>
                         <p>{category.note}</p>
                       </div>
                     )}
 
-                    <div className={`explorer-package-grid ${category.packages.length === 4 ? 'explorer-package-grid--four' : ''}`}>
-                      {category.packages.map((item) => (
-                        <PackageCard item={item} labels={copy.labels} language={language} key={item.id} />
-                      ))}
-                    </div>
+                    <PackageOptions category={category} labels={copy.labels} language={language} />
 
                     {!category.guidedTitle && category.note && <p className="service-explorer-note"><Icon name="info" size={18} /><span>{category.note}</span></p>}
                   </div>

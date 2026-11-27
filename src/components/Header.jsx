@@ -1,128 +1,101 @@
 import { useCallback, useRef, useState } from 'react'
 import { siteContent } from '../data/siteContent'
 import { useActiveSection } from '../hooks/useActiveSection'
-import { useFocusTrap } from '../hooks/useFocusTrap'
 import { useTheme } from '../hooks/useTheme'
 import { useLocale } from '../i18n/locale-context'
+import { focusWithoutScroll, requestFrame, scrollElementIntoView } from '../utils/browser'
 import { Icon } from './Icon'
+import { Modal } from './Modal'
+import { WhatsAppAction } from './WhatsAppAction'
 
-const activeSectionIds = ['services', 'work', 'packages', 'how-we-work', 'faq', 'contact']
+const activeSectionIds = ['work', 'services', 'packages', 'how-we-work', 'faq', 'contact']
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const headerRef = useRef(null)
-  const menuRef = useRef(null)
   const menuButtonRef = useRef(null)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   const { theme, toggleTheme } = useTheme()
   const { language, toggleLanguage } = useLocale()
   const { navigation, header: copy } = siteContent[language]
-  const { activeSectionId, activateFromLink } = useActiveSection(activeSectionIds, { offsetRef: headerRef })
-
-  useFocusTrap({
-    active: menuOpen,
-    containerRef: menuRef,
-    onClose: closeMenu,
-    returnFocusRef: menuButtonRef,
-  })
+  const { activeSectionId, activateFromLink } = useActiveSection(activeSectionIds)
 
   const dark = theme === 'dark'
   const logo = dark ? '/brand/klyx-wordmark-light.svg' : '/brand/klyx-wordmark-dark.svg'
-  const isActive = (href) => href.endsWith(`#${activeSectionId}`)
+
+  const followLink = (event, href) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+
+    const destination = new URL(href, window.location.href)
+    const target = destination.pathname === window.location.pathname
+      ? document.getElementById(destination.hash.slice(1))
+      : null
+
+    closeMenu()
+    if (!target) return
+
+    activateFromLink(event, href)
+    event.preventDefault()
+    if (destination.hash !== window.location.hash) window.history.pushState(null, '', destination.hash)
+    requestFrame(() => {
+      const heading = target.querySelector('h1, h2') || target
+      heading.tabIndex = -1
+      focusWithoutScroll(heading)
+      scrollElementIntoView(target, { block: 'start' })
+    })
+  }
 
   return (
-    <header ref={headerRef} className={`site-header ${dark ? 'site-header--dark' : 'site-header--light'}`}>
-      <div className="header-shell">
+    <>
+      <header className="container site-header">
         <a className="brand-link" href="/" aria-label={copy.home}>
-          <img src={logo} width="124" height="36" alt="KLYX" />
+          <img src={logo} width="620" height="180" alt="KLYX" />
         </a>
-
-        <nav className="desktop-nav" aria-label={copy.primaryNav}>
-          {navigation.map((item) => {
-            const active = isActive(item.href)
-            return (
-              <a
-                className={active ? 'is-active' : undefined}
-                aria-current={active ? 'location' : undefined}
-                key={item.label}
-                href={item.href}
-                onClick={(event) => activateFromLink(event, item.href)}
-              >
-                {item.label}
-              </a>
-            )
-          })}
-        </nav>
-
-        <button
-          className="theme-toggle"
-          type="button"
-          aria-label={dark ? copy.themeLight : copy.themeDark}
-          aria-pressed={dark}
-          onClick={toggleTheme}
-        >
-          <Icon name={dark ? 'sun' : 'moon'} size={19} />
-          <span className="sr-only">{copy.currentTheme}: {theme}</span>
-        </button>
-
-        <button className="language-toggle" type="button" aria-label={copy.languageLabel} onClick={toggleLanguage} lang={language === 'en' ? 'ar' : 'en'}>
-          {copy.language}
-        </button>
-
-        <a className="button button--small header-cta" href="/#contact">{copy.start}</a>
-
+        <span className="header-location mono">{copy.location}</span>
         <button
           ref={menuButtonRef}
           className="menu-button"
           type="button"
-          aria-controls="mobile-navigation"
+          aria-haspopup="dialog"
+          aria-controls={menuOpen ? 'site-menu' : undefined}
           aria-expanded={menuOpen}
-          aria-label={copy.openMenu}
           onClick={() => setMenuOpen(true)}
         >
-          <Icon name="menu" size={24} />
+          {copy.menu} <Icon name="menu" size={20} />
         </button>
-      </div>
+      </header>
 
       {menuOpen && (
-        <div className="mobile-menu-backdrop" role="presentation" onMouseDown={(event) => {
-          if (event.target === event.currentTarget) closeMenu()
-        }}>
-          <div ref={menuRef} className="mobile-menu" id="mobile-navigation" role="dialog" aria-modal="true" aria-label={copy.navDialog}>
-            <div className="mobile-menu__top">
-              <img src={logo} width="124" height="36" alt="KLYX" />
-              <button type="button" className="icon-button" aria-label={copy.closeMenu} onClick={closeMenu}>
-                <Icon name="close" size={24} />
-              </button>
-            </div>
-            <nav aria-label={copy.mobileNav}>
-              {navigation.map((item, index) => {
-                const active = isActive(item.href)
-                return (
-                  <a
-                    className={active ? 'is-active' : undefined}
-                    aria-current={active ? 'location' : undefined}
-                    key={item.label}
-                    href={item.href}
-                    onClick={(event) => {
-                      activateFromLink(event, item.href)
-                      closeMenu()
-                    }}
-                  >
-                    <span className="mono">0{index + 1}</span>
-                    {item.label}
-                    <Icon name="arrow" size={20} className="rtl-flip" />
-                  </a>
-                )
-              })}
-            </nav>
-            <button className="mobile-language" type="button" aria-label={copy.languageLabel} onClick={() => { toggleLanguage(); closeMenu() }} lang={language === 'en' ? 'ar' : 'en'}>
+        <Modal id="site-menu" label={copy.navDialog} variant="menu-layer" onClose={closeMenu} returnFocusRef={menuButtonRef}>
+          <div className="container menu-header">
+            <img className="menu-wordmark" src={logo} width="620" height="180" alt="KLYX" />
+            <button type="button" className="icon-button" aria-label={copy.closeMenu} onClick={closeMenu}>
+              <Icon name="close" size={24} />
+            </button>
+          </div>
+          <nav className="container menu-links" aria-label={copy.primaryNav}>
+            {navigation.map((item) => (
+              <a
+                aria-current={item.href.endsWith(`#${activeSectionId}`) ? 'location' : undefined}
+                key={item.href}
+                href={item.href}
+                onClick={(event) => followLink(event, item.href)}
+              >
+                {item.label} <Icon name="diagonal" size={24} className="rtl-flip" />
+              </a>
+            ))}
+          </nav>
+          <div className="container menu-preferences">
+            <button className="text-link" type="button" aria-label={copy.languageLabel} onClick={toggleLanguage} lang={language === 'en' ? 'ar' : 'en'}>
               {copy.language}
             </button>
-            <a className="button button--primary button--full" href="/#contact" onClick={closeMenu}>{copy.start}</a>
+            <button className="text-link" type="button" onClick={toggleTheme} aria-label={dark ? copy.themeLight : copy.themeDark}>
+              <Icon name={dark ? 'sun' : 'moon'} size={19} />
+              {dark ? copy.themeLight : copy.themeDark}
+            </button>
+            <WhatsAppAction />
           </div>
-        </div>
+        </Modal>
       )}
-    </header>
+    </>
   )
 }

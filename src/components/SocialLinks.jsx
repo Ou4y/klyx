@@ -15,7 +15,7 @@ export function SocialLinks({ compact = false }) {
   if (!visibleProfiles.length) return null
 
   return (
-    <div className={`social-links ${compact ? 'social-links--compact' : ''}`} aria-label={copy.label}>
+    <div className={`social-links ${compact ? 'social-links--compact' : ''}`} role="group" aria-label={copy.label}>
       {visibleProfiles.map((profile) => (
         <a key={profile.name} href={profile.url} target="_blank" rel="noopener noreferrer" aria-label={`${copy.follow} ${profile.name}`}>
           <Icon name={profile.icon} size={compact ? 17 : 20} />

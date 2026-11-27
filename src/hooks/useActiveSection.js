@@ -1,18 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
-import { browserNow, cancelFrame, requestFrame } from '../utils/browser'
+import { browserNow, cancelFrame, readHashId, requestFrame } from '../utils/browser'
 
 function normalizePathname(pathname) {
   return pathname.replace(/\/+$/, '') || '/'
-}
-
-function readHashId(hash) {
-  if (!hash || hash === '#') return null
-
-  try {
-    return decodeURIComponent(hash.slice(1)) || null
-  } catch {
-    return hash.slice(1) || null
-  }
 }
 
 function findOwningSection(hash, sectionIds) {

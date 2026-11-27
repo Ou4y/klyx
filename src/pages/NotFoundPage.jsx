@@ -1,6 +1,5 @@
 import { Footer } from '../components/Footer'
 import { Header } from '../components/Header'
-import { WhatsAppAction } from '../components/WhatsAppAction'
 import { useRouteMeta } from '../hooks/useRouteMeta'
 import { Icon } from '../components/Icon'
 import { routeContent } from '../data/routeContent'
@@ -15,27 +14,19 @@ export function NotFoundPage() {
     description: siteMeta.descriptions[language],
     path: window.location.pathname,
     language,
+    indexable: false,
   })
 
   return (
     <>
       <Header />
-      <main id="main-content" className="not-found section-dark">
-        <div className="not-found__datum" aria-hidden="true" />
-        <div className="container not-found__layout">
-          <div>
-            <p className="eyebrow eyebrow--dark">{copy.titleMeta}</p>
-            <h1 tabIndex="-1">{copy.title}</h1>
-            <p>{copy.text}</p>
-            <a className="button button--mint" href="/">{copy.back} <Icon name="arrow" size={18} className="rtl-flip" /></a>
-          </div>
-          <div className="not-found__mark" aria-hidden="true">
-            <span className="mono">{copy.record}</span>
-          </div>
-        </div>
+      <main id="main-content" className="container not-found section" tabIndex="-1">
+        <p className="not-found-code" aria-hidden="true">404</p>
+        <h1>{copy.title}</h1>
+        <p>{copy.text}</p>
+        <a className="text-link" href="/">{copy.back} <Icon name="diagonal" size={18} className="rtl-flip" /></a>
       </main>
       <Footer />
-      <WhatsAppAction />
     </>
   )
 }

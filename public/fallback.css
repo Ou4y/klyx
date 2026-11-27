@@ -1,7 +1,7 @@
 html,
 body {
   min-height: 100%;
-  background: #171a18;
+  background: #242a26;
   color: #f5f4ef;
 }
 
@@ -33,7 +33,7 @@ body {
   padding: 32px 20px;
   align-items: center;
   justify-content: center;
-  background: #171a18;
+  background: #242a26;
   color: #f5f4ef;
   font-family: Arial, Helvetica, sans-serif;
 }

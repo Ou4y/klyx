@@ -2,7 +2,7 @@
 
 A premium, conversion-focused React website for KLYX, built with JSX and Vite. It presents commerce, landing page, portfolio, corporate website, and internal-tool services and is configured for Cloudflare deployment.
 
-The approved dark brand mode is the default. Visitors can switch the theme and move between English and Arabic from the header; both choices are stored only in local browser storage. Motion and functional 2D vector diagrams respect `prefers-reduced-motion`.
+The approved dark brand mode is the default. Visitors can switch themes and languages from the header menu. Both choices are stored in local browser storage. The project reveal respects `prefers-reduced-motion`.
 
 ## Local setup
 
@@ -47,22 +47,27 @@ Verify before a public launch:
 
 ## Add an approved project
 
-Project data belongs in `src/data/projects.js`. Publish only owner-approved facts and assets. A record follows this shape:
+Project data belongs in `src/data/projects.js`. Import approved media from `src/assets/studio-reel` so Vite supplies versioned asset URLs. A record follows this shape:
 
 ```js
 {
+  id: 'approved-project',
   name: 'Approved project name',
-  tone: 'light',
-  websiteUrl: 'https://approved-project.example',
-  logo: {
-    src: '/projects/project-logo.png',
-    width: 800,
-    height: 400,
+  credit: { en: 'Store build', ar: 'تنفيذ المتجر' },
+  cover: {
+    src: projectCover, width: 1200, height: 1500,
+    alt: { en: 'English description', ar: 'وصف باللغة العربية' },
   },
+  description: { en: 'Verified project scope', ar: 'نطاق المشروع الموثّق' },
+  evidence: [{
+    src: projectCapture, width: 780, height: 1688,
+    caption: { en: 'Saved storefront preview', ar: 'معاينة محفوظة للمتجر' },
+    alt: { en: 'Screenshot description', ar: 'وصف اللقطة' },
+  }],
 }
 ```
 
-Keep logo dimensions accurate, use `tone` only to provide suitable card contrast, omit `websiteUrl` until the destination is approved, and never publish an unverified client, claim, result, screenshot, or link.
+Use the actual image dimensions and label saved previews as previews. Add `websiteUrl` after verifying the approved public destination. CLAY also has a `wideCover` for the desktop opening.
 
 ## Update services and packages safely
 
@@ -74,6 +79,6 @@ Repeated page content is centralized in `src/data/siteContent.js`, the complete 
 
 ## Brand source
 
-The site uses the approved KLYX A1-F4 wordmark, exact responsive K, Operational Neutral tokens, IBM Plex Sans, and IBM Plex Mono from the local final identity package. Logo geometry was copied without alteration. IBM Plex Mono remains restricted to real system labels and structured metadata. The two above-the-fold fonts are validated WOFF2 subsets; source TTF files stay in the approved identity handoff rather than the public deployment. Font license texts are bundled in `public/fonts`.
+The site uses the approved KLYX A1-F4 wordmark, responsive K, Studio Reel palette, IBM Plex Sans, and IBM Plex Mono. Arabic uses the KLYX brand’s IBM Plex Sans Arabic. All webfonts are local WOFF2 files and their license texts are bundled in `public/fonts`.
 
 Do not introduce new logos, colors, gradients, glow effects, invented client proof, fake metrics, or decorative grid motifs.

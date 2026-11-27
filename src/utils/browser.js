@@ -95,3 +95,13 @@ export function scrollElementIntoView(element, options) {
     element.scrollIntoView()
   }
 }
+
+export function readHashId(hash) {
+  if (!hash || hash === '#') return null
+
+  try {
+    return decodeURIComponent(hash.slice(1))
+  } catch {
+    return hash.slice(1)
+  }
+}

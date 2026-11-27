@@ -1,13 +1,12 @@
 import { Footer } from '../components/Footer'
 import { Header } from '../components/Header'
 import { Icon } from '../components/Icon'
-import { WhatsAppAction } from '../components/WhatsAppAction'
 import { legalNotices } from '../data/legal'
 import { legalNoticesAr } from '../data/legalAr'
 import { routeContent } from '../data/routeContent'
 import { useLocale } from '../i18n/locale-context'
+import { useInitialAnchor } from '../hooks/useInitialAnchor'
 import { useRouteMeta } from '../hooks/useRouteMeta'
-import { useScrollReveal } from '../hooks/useScrollReveal'
 
 export function LegalPage({ type }) {
   const { language } = useLocale()
@@ -19,17 +18,14 @@ export function LegalPage({ type }) {
     path: `/${type}`,
     language,
   })
-  useScrollReveal()
-
+  useInitialAnchor()
   return (
     <>
       <Header />
-      <main id="main-content" className="legal-main">
+      <main id="main-content" className="legal-main" tabIndex="-1">
         <section className="legal-hero" aria-labelledby="legal-title">
-          <div className="legal-hero__datum" aria-hidden="true" />
           <div className="container legal-hero__layout">
             <div>
-              <p className="eyebrow">{content.eyebrow}</p>
               <h1 id="legal-title" tabIndex="-1">{content.title}</h1>
               <p className="legal-hero__lead">{content.summary}</p>
             </div>
@@ -44,9 +40,9 @@ export function LegalPage({ type }) {
           </div>
         </section>
 
-        <section className="legal-content section">
+        <div className="legal-content section on-paper">
           <div className="container legal-content__layout">
-            <nav className="legal-nav" aria-label={`${content.title} contents`}>
+            <nav className="legal-nav" aria-label={ui.contents}>
               <p className="mono">{ui.contents}</p>
               {content.sections.map((section) => (
                 <a key={section.id} href={`#${section.id}`}>{section.title}</a>
@@ -78,10 +74,9 @@ export function LegalPage({ type }) {
               </aside>
             </article>
           </div>
-        </section>
+        </div>
       </main>
       <Footer />
-      <WhatsAppAction />
     </>
   )
 }

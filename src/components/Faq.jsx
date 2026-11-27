@@ -9,22 +9,16 @@ export function Faq() {
   const copy = siteContent[language].faq
 
   return (
-    <section className="section section-mist faq" id="faq" aria-labelledby="faq-title">
-      <div className="container faq-layout">
-        <div className="faq-intro">
-          <p className="eyebrow">{copy.eyebrow}</p>
-          <h2 id="faq-title">{copy.title}</h2>
-          <p>{copy.intro}</p>
-          <a className="text-link" href="#contact">{copy.ask} <Icon name="arrow" size={18} className="rtl-flip" /></a>
-        </div>
-
-        <div className="accordion">
+    <section className="section on-paper faq" id="faq" aria-labelledby="faq-title">
+      <div className="container">
+        <h2 className="section-heading" id="faq-title">{copy.title[0]}<br />{copy.title[1]}</h2>
+        <div className="disclosures">
           {copy.items.map((faq, index) => {
             const isOpen = openIndex === index
             const buttonId = `faq-button-${index}`
             const panelId = `faq-panel-${index}`
             return (
-              <article className={`faq-item ${isOpen ? 'is-open' : ''}`} key={faq.question}>
+              <article className="faq-item" key={buttonId}>
                 <h3>
                   <button
                     id={buttonId}
@@ -33,8 +27,8 @@ export function Faq() {
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? -1 : index)}
                   >
-                    <span><span className="mono">{String(index + 1).padStart(2, '0')}</span>{faq.question}</span>
-                    <Icon name="chevron" size={20} />
+                    {faq.question}
+                    <Icon name="plus" />
                   </button>
                 </h3>
                 <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!isOpen}>
@@ -44,6 +38,8 @@ export function Faq() {
             )
           })}
         </div>
+        <p className="section-note">{copy.intro}</p>
+        <a className="text-link" href="#contact">{copy.ask} <Icon name="diagonal" size={17} className="rtl-flip" /></a>
       </div>
     </section>
   )

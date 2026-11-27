@@ -10,7 +10,7 @@ function upsertMeta(selector, attributes) {
   Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value))
 }
 
-export function useRouteMeta({ title, description, path = '/', language = 'en' }) {
+export function useRouteMeta({ title, description, path = '/', language = 'en', indexable = true }) {
   useEffect(() => {
     document.title = title
     document.documentElement.lang = language
@@ -23,7 +23,9 @@ export function useRouteMeta({ title, description, path = '/', language = 'en' }
     upsertMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: description })
 
     let canonical = document.head.querySelector('link[rel="canonical"]')
-    if (siteMeta.siteUrl) {
+    if (!indexable) upsertMeta('meta[name="robots"]', { name: 'robots', content: 'noindex, nofollow' })
+
+    if (indexable && siteMeta.siteUrl) {
       if (!canonical) {
         canonical = document.createElement('link')
         canonical.rel = 'canonical'
@@ -35,5 +37,5 @@ export function useRouteMeta({ title, description, path = '/', language = 'en' }
       canonical?.remove()
       document.head.querySelector('meta[property="og:url"]')?.remove()
     }
-  }, [description, language, path, title])
+  }, [description, indexable, language, path, title])
 }
