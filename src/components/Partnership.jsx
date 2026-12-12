@@ -9,7 +9,7 @@ export function Partnership() {
   return (
     <section className="section on-paper partnership" id="how-we-work" aria-labelledby="partnership-title">
       <div className="container" id="process">
-        <h2 className="section-heading" id="partnership-title">{copy.heading[0]}<br />{copy.heading[1]}</h2>
+        <h2 className="section-heading" id="partnership-title">{copy.heading[0]} <br />{copy.heading[1]}</h2>
         <ol className="steps">
           {contact.steps.map((step) => (
             <li key={step.number}>

@@ -11,7 +11,7 @@ export function Faq() {
   return (
     <section className="section on-paper faq" id="faq" aria-labelledby="faq-title">
       <div className="container">
-        <h2 className="section-heading" id="faq-title">{copy.title[0]}<br />{copy.title[1]}</h2>
+        <h2 className="section-heading" id="faq-title">{copy.title}</h2>
         <div className="disclosures">
           {copy.items.map((faq, index) => {
             const isOpen = openIndex === index
@@ -31,8 +31,15 @@ export function Faq() {
                     <Icon name="plus" />
                   </button>
                 </h3>
-                <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!isOpen}>
-                  <p>{faq.answer}</p>
+                <div
+                  className="faq-answer"
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  aria-hidden={!isOpen}
+                  inert={!isOpen}
+                >
+                  <div className="faq-answer-content"><p>{faq.answer}</p></div>
                 </div>
               </article>
             )

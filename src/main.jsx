@@ -4,6 +4,7 @@ import App from './App'
 import { ReliabilityBoundary } from './components/ReliabilityBoundary'
 import { LocaleProvider } from './i18n/LocaleContext'
 import './styles/global.css'
+import './styles/studio.css'
 
 const rootElement = document.getElementById('root')
 

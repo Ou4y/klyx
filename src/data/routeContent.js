@@ -2,8 +2,8 @@ export const routeContent = {
   en: {
     notFound: {
       titleMeta: 'SYSTEM / ROUTE NOT FOUND',
-      title: 'This path isn’t part of the current system.',
-      text: 'The page may have moved, or the address may be incomplete. Return to the KLYX homepage to continue.',
+      title: 'Page not found.',
+      text: 'Check the address or return home.',
       back: 'Back to KLYX',
       record: '404 / NO RECORD',
     },
@@ -21,8 +21,8 @@ export const routeContent = {
   ar: {
     notFound: {
       titleMeta: 'النظام / المسار غير موجود',
-      title: 'هذا المسار ليس جزءًا من النظام الحالي.',
-      text: 'ربما تم نقل الصفحة أو أن العنوان غير مكتمل. ارجع إلى الصفحة الرئيسية لـ KLYX للمتابعة.',
+      title: 'الصفحة غير موجودة.',
+      text: 'تحقّق من العنوان أو ارجع للرئيسية.',
       back: 'العودة إلى KLYX',
       record: '404 / لا يوجد سجل',
     },

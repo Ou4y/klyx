@@ -53,6 +53,7 @@ Project data belongs in `src/data/projects.js`. Import approved media from `src/
 {
   id: 'approved-project',
   name: 'Approved project name',
+  homepage: projectHomepage,
   credit: { en: 'Store build', ar: 'تنفيذ المتجر' },
   cover: {
     src: projectCover, width: 1200, height: 1500,
@@ -67,7 +68,7 @@ Project data belongs in `src/data/projects.js`. Import approved media from `src/
 }
 ```
 
-Use the actual image dimensions and label saved previews as previews. Add `websiteUrl` after verifying the approved public destination. CLAY also has a `wideCover` for the desktop opening.
+Use a genuine mobile homepage capture with the store header visible for `homepage`. The hero, Studio Reel, and project dialog share this image. Product and collection screenshots belong in `evidence` for Selected Work. Use the actual image dimensions and label saved previews as previews. Add `websiteUrl` after verifying the approved public destination. CLAY also has a `wideCover` for Selected Work.
 
 ## Update services and packages safely
 

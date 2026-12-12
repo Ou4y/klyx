@@ -13,6 +13,7 @@ export function Icon({ name, size = 20, className = '', decorative = true }) {
   }
 
   const paths = {
+    play: <path d="M7 4 20 12 7 20Z" fill="currentColor" stroke="none" />,
     arrow: <><path d="M5 12h14" /><path d="m14 7 5 5-5 5" /></>,
     diagonal: <path d="M6 18 18 6M8 6h10v10" />,
     down: <path d="M12 4v15m-6-6 6 6 6-6" />,

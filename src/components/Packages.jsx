@@ -36,7 +36,7 @@ const shortcutLabels = {
 
 function getWhatsAppUrl(packageName, language) {
   const message = language === 'ar'
-    ? `مرحبًا KLYX، أود مناقشة باقة ${packageName}.`
+    ? `مرحبًا KLYX، أود الاستفسار عن ${packageName}.`
     : `Hello KLYX, I would like to discuss the ${packageName} package.`
 
   return `${siteConfig.whatsappUrl}?text=${encodeURIComponent(message)}`
@@ -278,7 +278,7 @@ export function Packages() {
   return (
     <section className="container section service-explorer" id="packages" aria-labelledby="packages-title">
       <div className="section-heading heading-with-note">
-        <h2 id="packages-title">{title[0]}<br />{title[1]}</h2>
+        <h2 id="packages-title">{title[0]} <br />{title[1]}</h2>
         <p>{copy.intro}</p>
       </div>
 

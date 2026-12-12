@@ -9,7 +9,7 @@ export function Services() {
   return (
     <section className="section on-paper" id="services" aria-labelledby="services-title">
       <div className="container">
-        <h2 className="section-heading" id="services-title">{copy.title[0]}<br />{copy.title[1]}</h2>
+        <h2 className="section-heading" id="services-title">{copy.title[0]} <br />{copy.title[1]}</h2>
         <div className="disclosures services-list">
           {services.map((service, index) => (
             <details key={service.id} open={index === 0}>

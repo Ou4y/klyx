@@ -1,3 +1,8 @@
+import archiveHome from '../assets/studio-reel/archive-home.jpg'
+import hejabyHome from '../assets/studio-reel/hejaby-home.jpg'
+import claroHome from '../assets/studio-reel/claro-home.jpg'
+import lamHome from '../assets/studio-reel/lam-home.jpg'
+import glowHome from '../assets/studio-reel/glow-home.jpg'
 import clayCover from '../assets/studio-reel/clay-knit-daylight.jpg'
 import clayEditorial from '../assets/studio-reel/clay-editorial.jpg'
 import clayPreview from '../assets/studio-reel/clay-mobile-preview.jpg'
@@ -19,7 +24,10 @@ const buildCredit = { en: 'Store build', ar: 'تنفيذ المتجر' }
 export const clayProject = {
   id: 'clay',
   name: 'CLAY',
+  websiteUrl: 'https://claymcw.com/',
+  homepage: clayPreview,
   credit: buildCredit,
+  scope: { en: 'Clothing store build', ar: 'تنفيذ متجر ملابس' },
   cover: {
     src: clayCover, width: 1200, height: 1800,
     alt: {
@@ -29,8 +37,8 @@ export const clayProject = {
   },
   wideCover: { src: clayEditorial, width: 1920, height: 1080 },
   description: {
-    en: 'A clothing storefront. The saved mobile preview shows how the Everyday Edit introduces the collection.',
-    ar: 'متجر للملابس. تُظهر المعاينة المحفوظة على الهاتف كيف تُقدَّم تشكيلة Everyday Edit في واجهة المتجر.',
+    en: 'We built CLAY’s clothing store around seasonal edits, bringing the lookbook and the pieces shoppers can buy together on the homepage.',
+    ar: 'صمّمنا ونفّذنا متجر CLAY للملابس ليجمع في الصفحة الرئيسية بين إطلالات الموسم والقطع المتاحة للشراء.',
   },
   evidence: [{
     src: clayPreview, width: 390, height: 844,
@@ -45,15 +53,17 @@ export const clayProject = {
 export const projects = [
   {
     id: 'football-archive',
+    homepage: archiveHome,
     name: 'Football Archive',
     credit: buildCredit,
+    scope: { en: 'Retro football shirt store build', ar: 'تنفيذ متجر قمصان كرة قدم كلاسيكية' },
     cover: {
       src: archiveCover, width: 1200, height: 1500,
       alt: { en: 'Front of the pink Juventus football shirt', ar: 'الوجه الأمامي لقميص يوفنتوس الوردي' },
     },
     description: {
-      en: 'A store for retro football shirts. The saved storefront preview shows the product gallery and size selection.',
-      ar: 'متجر لقمصان كرة القدم الكلاسيكية. تُظهر معاينة المتجر المحفوظة معرض صور المنتج وخيارات المقاس.',
+      en: 'We built a store for vintage football shirts, with galleries and size selection for each shirt.',
+      ar: 'نفّذنا متجرًا لقمصان كرة القدم الكلاسيكية، مع معرض صور وخيارات للمقاسات لكل قميص.',
     },
     evidence: [{
       src: archivePreview, width: 390, height: 844,
@@ -66,6 +76,7 @@ export const projects = [
   },
   {
     id: 'hejaby',
+    homepage: hejabyHome,
     name: 'Hejaby',
     credit: { en: 'Ongoing store management and updates', ar: 'إدارة المتجر وتحديثه' },
     websiteUrl: 'https://www.hejabyshop.com/',
@@ -77,12 +88,12 @@ export const projects = [
       },
     },
     description: {
-      en: 'KLYX took over the existing Hejaby store and manages and updates it. These captures show the same product and Light Pink variant in Arabic and English.',
-      ar: 'تولّت KLYX إدارة متجر Hejaby القائم وتحديثه. تعرض اللقطتان المنتج نفسه باللون الوردي الفاتح في النسختين العربية والإنجليزية.',
+      en: 'We manage Hejaby’s existing store and keep product details and colour options up to date in English and Arabic.',
+      ar: 'نتولى إدارة متجر Hejaby القائم وتحديث تفاصيل المنتجات وخيارات الألوان بالعربية والإنجليزية.',
     },
     evidence: [
       {
-        src: hejabyArabic, width: 780, height: 1688,
+        language: 'ar', src: hejabyArabic, width: 780, height: 1688,
         caption: { en: 'Arabic · Light Pink', ar: 'العربية · وردي فاتح' },
         alt: {
           en: 'Hejaby’s Light Pink cardigan product page with Arabic text and a right-to-left layout',
@@ -90,7 +101,7 @@ export const projects = [
         },
       },
       {
-        src: hejabyEnglish, width: 780, height: 1688,
+        language: 'en', src: hejabyEnglish, width: 780, height: 1688,
         caption: { en: 'English · Light Pink', ar: 'الإنجليزية · وردي فاتح' },
         alt: {
           en: 'The same Hejaby Light Pink cardigan product page and variant in English',
@@ -102,8 +113,10 @@ export const projects = [
   clayProject,
   {
     id: 'claro',
+    homepage: claroHome,
     name: 'CLARO',
     credit: buildCredit,
+    scope: { en: 'Store build with product bundles', ar: 'تنفيذ متجر مع خيارات الباقات' },
     websiteUrl: 'https://claro-wear.com',
     cover: {
       src: claroCover, width: 1121, height: 1403,
@@ -113,8 +126,8 @@ export const projects = [
       },
     },
     description: {
-      en: 'The Everyday Bundle lets shoppers choose a color and size for each piece.',
-      ar: 'تتيح باقة Everyday Bundle للمتسوقين اختيار لون ومقاس كل قطعة على حدة.',
+      en: 'We built CLARO’s store with a bundle builder that lets shoppers choose the colour and size of each piece.',
+      ar: 'نفّذنا متجر CLARO مع إمكانية تكوين باقة واختيار لون ومقاس كل قطعة على حدة.',
     },
     evidence: [{
       src: claroBundle, width: 780, height: 1688,
@@ -127,16 +140,18 @@ export const projects = [
   },
   {
     id: 'lam',
+    homepage: lamHome,
     name: 'LAM',
     credit: buildCredit,
+    scope: { en: 'Knitwear store build', ar: 'تنفيذ متجر ملابس تريكو' },
     websiteUrl: 'https://lam-studios.com',
     cover: {
       src: lamCover, width: 1536, height: 2048,
       alt: { en: 'Model wearing LAM’s olive V-neck knit set', ar: 'عارضة ترتدي طقمًا محبوكًا باللون الزيتي من LAM' },
     },
     description: {
-      en: 'The V-Neck Set product page shows the Olive color alongside the size choices.',
-      ar: 'تعرض صفحة طقم V-Neck Set اللون الزيتي إلى جانب خيارات المقاس.',
+      en: 'We built LAM’s knitwear store with colour options and a size guide alongside each set.',
+      ar: 'نفّذنا متجر LAM للتريكو وجمعنا خيارات الألوان ودليل المقاسات في صفحة الطقم.',
     },
     evidence: [{
       src: lamSelection, width: 780, height: 1688,
@@ -149,16 +164,18 @@ export const projects = [
   },
   {
     id: 'glow-by-hk',
+    homepage: glowHome,
     name: 'GLOWbyHK',
     credit: buildCredit,
+    scope: { en: 'Beauty store build with shade selection', ar: 'تنفيذ متجر تجميل مع اختيار الدرجات' },
     websiteUrl: 'https://glowbyhk.com',
     cover: {
       src: glowCover, width: 1289, height: 1600,
       alt: { en: 'Close-up of a model applying GLOWbyHK cream blush', ar: 'لقطة قريبة لعارضة تضع أحمر خدود كريميًا من GLOWbyHK' },
     },
     description: {
-      en: 'The Pink Tan Blush page puts shade choices and undertone guidance together.',
-      ar: 'تجمع صفحة أحمر الخدود Pink Tan بين خيارات الدرجات وإرشادات اختيارها حسب النغمة اللونية للبشرة.',
+      en: 'We built a beauty store that pairs shade selection with guidance on skin undertones.',
+      ar: 'نفّذنا متجرًا لمستحضرات التجميل يجمع بين اختيار الدرجات وإرشادات تناسب النغمة اللونية للبشرة.',
     },
     evidence: [{
       src: glowSelection, width: 780, height: 1688,

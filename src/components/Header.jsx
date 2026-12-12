@@ -8,7 +8,7 @@ import { Icon } from './Icon'
 import { Modal } from './Modal'
 import { WhatsAppAction } from './WhatsAppAction'
 
-const activeSectionIds = ['work', 'services', 'packages', 'how-we-work', 'faq', 'contact']
+const activeSectionIds = ['work', 'reel', 'brands', 'services', 'packages', 'how-we-work', 'faq', 'contact']
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -19,6 +19,7 @@ export function Header() {
   const { navigation, header: copy } = siteContent[language]
   const { activeSectionId, activateFromLink } = useActiveSection(activeSectionIds)
 
+  const primaryLinks = navigation.filter(({ href }) => !['/#brands', '/#how-we-work', '/#contact'].includes(href))
   const dark = theme === 'dark'
   const logo = dark ? '/brand/klyx-wordmark-light.svg' : '/brand/klyx-wordmark-dark.svg'
 
@@ -50,28 +51,49 @@ export function Header() {
         <a className="brand-link" href="/" aria-label={copy.home}>
           <img src={logo} width="620" height="180" alt="KLYX" />
         </a>
-        <span className="header-location mono">{copy.location}</span>
+        <nav className="main-navigation" aria-label={copy.primaryNav}>
+          {primaryLinks.map(({ href, label }) => (
+            <a key={href} href={href} onClick={(event) => followLink(event, href)}
+              aria-current={href.endsWith(`#${activeSectionId}`) ? 'location' : undefined}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div className="header-actions">
+          <button type="button" onClick={toggleLanguage} lang={language === 'en' ? 'ar' : 'en'} aria-label={copy.languageLabel}>
+            {copy.language}
+          </button>
+          <button type="button" onClick={toggleTheme} aria-label={dark ? copy.themeLight : copy.themeDark}>
+            <Icon name={dark ? 'sun' : 'moon'} />
+          </button>
+          <a className="header-contact" href="/#contact" onClick={(event) => followLink(event, '/#contact')}>
+            {siteContent[language].hero.contact} <Icon name="diagonal" className="rtl-flip" size={18} />
+          </a>
+        </div>
         <button
           ref={menuButtonRef}
-          className="menu-button"
+          className="menu-button" aria-label={copy.menu}
           type="button"
           aria-haspopup="dialog"
           aria-controls={menuOpen ? 'site-menu' : undefined}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(true)}
         >
-          {copy.menu} <Icon name="menu" size={20} />
+          <span>{copy.menu}</span> <Icon name="menu" size={24} />
         </button>
       </header>
 
       {menuOpen && (
-        <Modal id="site-menu" label={copy.navDialog} variant="menu-layer" onClose={closeMenu} returnFocusRef={menuButtonRef}>
-          <div className="container menu-header">
-            <img className="menu-wordmark" src={logo} width="620" height="180" alt="KLYX" />
-            <button type="button" className="icon-button" aria-label={copy.closeMenu} onClick={closeMenu}>
-              <Icon name="close" size={24} />
-            </button>
-          </div>
+        <Modal
+          id="site-menu"
+          label={copy.navDialog}
+          variant="menu-layer"
+          onClose={closeMenu}
+          returnFocusRef={menuButtonRef}
+          closeLabel={copy.closeMenu}
+          toolbarClassName="container menu-header"
+          toolbar={<img className="menu-wordmark" src={logo} width="620" height="180" alt="KLYX" />}
+        >
           <nav className="container menu-links" aria-label={copy.primaryNav}>
             {navigation.map((item) => (
               <a
