@@ -1,0 +1,94 @@
+/* The prerendered site stays usable if the main script cannot load. */
+html:not(.enhanced) [data-prerendered] .static-only {
+  display: block;
+}
+html:not(.enhanced) [data-prerendered] .field-actions a.static-only {
+  display: flex;
+}
+html:not(.enhanced)
+  [data-prerendered]
+  :is(
+    .field-actions button,
+    .switcher,
+    .reel-nav,
+    .reading-rail,
+    .service-brief,
+    .build-select,
+    .cartridges,
+    .catalog,
+    .comparison,
+    .builds .disclose,
+    .build-copy button,
+    .search-box,
+    .invite button,
+    .footer-inner button,
+    #partner-info button,
+    .answer button svg,
+    .partner-list svg,
+    .key-list h3 svg
+  ) {
+  display: none !important;
+}
+html:not(.enhanced) [data-prerendered] .form-controls {
+  display: flex !important;
+  visibility: hidden;
+}
+html:not(.enhanced) [data-prerendered] .scene-window {
+  position: absolute;
+}
+html:not(.enhanced) [data-prerendered] .chapter {
+  min-height: 0 !important;
+  padding-block: 44px !important;
+  border-block-start: 1px solid #33493644;
+}
+html:not(.enhanced) [data-prerendered] .chapter .container {
+  width: var(--frame) !important;
+  margin-inline: auto !important;
+  max-width: 900px !important;
+}
+html:not(.enhanced) [data-prerendered] .build-picker {
+  display: none;
+}
+html:not(.enhanced) [data-prerendered] button:disabled {
+  color: inherit;
+  opacity: 1;
+}
+.static-catalog section {
+  padding-block: 20px;
+  border-bottom: 1px solid #33493644;
+}
+.static-catalog h3 a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.static-catalog ul {
+  line-height: 1.7;
+  margin-block-start: 10px;
+}
+html:not(.enhanced) [data-prerendered] .answer > div {
+  grid-template-rows: 1fr;
+  padding-block-end: 20px;
+}
+html:not(.enhanced) [data-prerendered] .process .timeline {
+  height: auto !important;
+}
+html:not(.enhanced) [data-prerendered] .assembly {
+  position: static;
+  padding-top: 0;
+  min-height: auto;
+}
+html:not(.enhanced) [data-prerendered] .chapter button {
+  pointer-events: none;
+  cursor: default;
+}
+html:not(.enhanced) [data-prerendered] .field-footer {
+  min-height: 0;
+}
+html:not(.enhanced) [data-prerendered] .footer-inner {
+  width: 100%;
+}
+@media (max-width: 740px) {
+  html:not(.enhanced) {
+    scroll-padding-top: var(--head);
+  }
+}
